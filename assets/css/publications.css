@@ -1,0 +1,39 @@
+.publications .publications__source,
+.publications .publications__status {
+  color: var(--site-muted, #515b69);
+  font-size: 0.75rem;
+}
+
+.publications .publications__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.publications .publications__item {
+  padding-block: 1rem;
+  margin: 0;
+  border-bottom: 1px solid var(--site-border, #dbe1e8);
+}
+
+.publications .publications__item h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.publications .publications__item p {
+  margin: 0.3rem 0;
+  font-size: 0.8rem;
+}
+
+.publications__venue { color: var(--site-muted, #515b69); }
+
+.publications__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.publications .publications__status { margin-top: 0.7rem; }
+.publications__status:empty { display: none; }

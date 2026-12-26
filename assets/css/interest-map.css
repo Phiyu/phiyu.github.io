@@ -1,0 +1,143 @@
+.interest-map {
+  --map-physics: #285a91;
+  --map-observation: #247568;
+  --map-inference: #895485;
+  margin-block: 2rem;
+}
+
+.interest-map [hidden] {
+  display: none !important;
+}
+
+.interest-map .interest-map__intro {
+  margin-bottom: 1rem;
+}
+
+.interest-map__interactive {
+  padding: 1rem;
+  border: 1px solid var(--site-border, #dbe1e8);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.interest-map__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.interest-map .interest-map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.interest-map .interest-map__legend li {
+  margin: 0;
+}
+
+.interest-map__legend li::before {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.interest-map__theme--physics { color: var(--map-physics); }
+.interest-map__theme--observation { color: var(--map-observation); }
+.interest-map__theme--inference { color: var(--map-inference); }
+
+.interest-map__canvas svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.interest-map__edge {
+  stroke: #b9c5d3;
+  stroke-width: 1.3;
+}
+
+.interest-map__edge.is-cross-group {
+  stroke-dasharray: 6 5;
+}
+
+.interest-map__edge.is-related {
+  stroke: var(--site-navy, #102d50);
+  stroke-width: 2;
+}
+
+.interest-map__node {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.interest-map__node:active { cursor: grabbing; }
+
+.interest-map__node text {
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-anchor: middle;
+  user-select: none;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.interest-map__node.is-hub text {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.interest-map__core { fill: currentColor; }
+.interest-map__halo { fill: currentColor; opacity: 0.08; }
+.interest-map__focus { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+.interest-map__node.is-selected .interest-map__halo { opacity: 0.2; }
+.interest-map__node.is-selected .interest-map__focus,
+.interest-map__node:focus-visible .interest-map__focus { opacity: 1; }
+.interest-map__canvas.has-active .interest-map__node:not(.is-related) { opacity: 0.3; }
+.interest-map__canvas.has-active .interest-map__edge:not(.is-related) { opacity: 0.2; }
+
+.interest-map__panel {
+  min-height: 7rem;
+  padding: 1rem 0.3rem 0;
+  border-top: 1px solid var(--site-border, #dbe1e8);
+}
+
+.interest-map .interest-map__panel h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.interest-map .interest-map__panel p,
+.interest-map .interest-map__panel ul {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+}
+
+.interest-map .interest-map__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 480px) {
+  .interest-map__interactive { padding: 0.7rem; }
+}

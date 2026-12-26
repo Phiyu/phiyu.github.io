@@ -1,0 +1,74 @@
+groups:
+  - id: physics
+    label: Physics
+    description: Fundamental Physics and the Universe.
+  - id: observation
+    label: Observation
+    description: Observables and Tracers (which even cannot be directly observed).
+  - id: inference
+    label: Inference
+    description: Computational and Statistical Methods.
+
+nodes:
+  - id: png
+    group: physics
+    label: Primordial Non-Gaussianity
+    description: Local-type non-Gaussianity in the early Universe.
+    links:
+      - label: Research project
+        url: /research/#non-gaussianity
+  - id: galaxy-formation
+    group: physics
+    label: Galaxy Formation
+    description: Galaxy formation and distribution within the large-scale structure.
+  - id: halo
+    group: observation
+    label: Halo
+    description: Dark matter halos as a bridge between galaxies and the underlying matter distribution.
+    links:
+      - label: Halo-cosmic web research
+        url: /research/#halo-cosmic-web-relation
+  - id: cosmic-shear
+    group: observation
+    label: Cosmic Shear
+    description: Weak gravitational lensing, especially the convergence field.
+    links:
+      - label: Research project
+        url: /research/#non-gaussianity
+  - id: cosmic-web
+    group: observation
+    label: Cosmic Web
+    description: The large-scale structures of knots, filaments, sheets, and voids classified by the local tidal field (T-web).
+    links:
+      - label: Halo-cosmic web research
+        url: /research/#halo-cosmic-web-relation
+  - id: simulation
+    group: inference
+    label: Simulation
+    description: N-body simulations.
+  - id: neural-network
+    group: inference
+    label: Neural Network
+    description: Convolution and graphic neural network.
+    links:
+      - label: Research project
+        url: /research/#non-gaussianity
+  - id: n-point
+    group: inference
+    label: N-Point Correlation Function
+    description: 2- to 4- point correlation functions, and their extensions.
+    links:
+      - label: Halo-cosmic web research
+        url: /research/#halo-cosmic-web-relation
+
+connections: 
+  - [png, neural-network]
+  - [png, cosmic-shear]
+  - [cosmic-shear, simulation]
+  - [cosmic-shear, neural-network]
+  - [halo, n-point]
+  - [halo, cosmic-web]
+  - [cosmic-web, n-point]
+  - [galaxy-formation, halo]
+  - [galaxy-formation, cosmic-web]
+  - [galaxy-formation, n-point]

@@ -5,7 +5,7 @@ permalink: /misc/
 author_profile: true
 ---
 
-# Life Beyond Physics
+> Life Beyond Physics
 
 Here is a glimpse into my life beyond physics, along with my thanks to the people who have been part of it.
 

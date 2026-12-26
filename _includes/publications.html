@@ -1,0 +1,20 @@
+{% assign publication_data = site.data.publications %}
+{% assign publication_limit = include.limit | default: 10000 %}
+<div class="publications" data-author-id="{{ publication_data.author_id | escape }}" data-author-bai="{{ publication_data.author_bai | escape }}" data-limit="{{ publication_limit }}">
+  <p class="publications__source">Publication list from <a href="https://inspirehep.net/authors/{{ publication_data.author_id | escape }}">INSPIRE HEP</a>.</p>
+  <ol class="publications__list">
+    {% for paper in publication_data.records limit:publication_limit %}
+    <li class="publications__item">
+      <h3><a href="https://inspirehep.net/literature/{{ paper.id | escape }}">{{ paper.title | escape }}</a></h3>
+      <p class="publications__authors">{% for author in paper.authors %}{% if author.owner %}<strong>{{ author.name | escape }}</strong>{% else %}{{ author.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <p class="publications__venue">{{ paper.year | escape }}{% if paper.journal != empty %} · {{ paper.journal | escape }}{% elsif paper.arxiv != empty %} · Preprint{% else %} · INSPIRE record{% endif %}</p>
+      <p class="publications__links">
+        {% if paper.arxiv != empty %}<a href="https://arxiv.org/abs/{{ paper.arxiv | escape }}">arXiv:{{ paper.arxiv | escape }}</a><a href="https://arxiv.org/pdf/{{ paper.arxiv | escape }}">PDF</a>{% endif %}
+        {% if paper.doi != empty %}<a href="https://doi.org/{{ paper.doi | escape }}">DOI</a>{% endif %}
+        <a href="https://inspirehep.net/literature/{{ paper.id | escape }}">INSPIRE</a>
+      </p>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="publications__status" role="status"></p>
+</div>

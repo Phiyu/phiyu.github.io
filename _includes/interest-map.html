@@ -1,0 +1,29 @@
+<section class="interest-map" id="map-of-interests" aria-labelledby="interest-map-title" data-baseurl="{{ site.baseurl | escape }}">
+  <h2 id="interest-map-title">Map of Interests</h2>
+  <p class="interest-map__intro">Explore the physics, observations, and methods behind my research.</p>
+  <div class="interest-map__interactive" hidden>
+    <div class="interest-map__toolbar">
+      <ul class="interest-map__legend" aria-label="Research themes">
+        {% for group in site.data.interests.groups %}
+        <li class="interest-map__theme--{{ group.id | escape }}">{{ group.label | escape }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="interest-map__canvas"></div>
+    <div class="interest-map__panel" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="interest-map__fallback">
+    {% for group in site.data.interests.groups %}
+    <h3>{{ group.label | escape }}</h3>
+    <ul>
+      {% for node in site.data.interests.nodes %}
+      {% if node.group == group.id %}
+      <li>{{ node.label | escape }}</li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+  <script type="application/json" class="interest-map__data">{{ site.data.interests | jsonify | replace: '<', '\u003c' }}</script>
+</section>
+<script src="{{ '/assets/js/interest-map.js' | relative_url }}" defer></script>

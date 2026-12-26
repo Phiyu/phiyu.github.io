@@ -2,6 +2,8 @@
 layout: single
 title: "Hongfei **Yu** (于洪飞)"
 author_profile: true
+interest_map: true
+publications: true
 permalink: /
 home_links:
   - title: "Research"
@@ -36,15 +38,13 @@ My research interests lie in **phenomenological cosmology**, particularly **larg
 
 I am also interested in effective field theory (EFT) approaches to large-scale structure and dark energy, which I see as promising tools for understanding the universe.
 
+{% include interest-map.html %}
 
 ## Publications
 
-- **Hongfei Yu**, Huiyuan Wang, Yangyao Chen, Ziwen Zhang, Hao Li. Halo formation and distribution around cosmic web. (2026)
-  
-   arXiv preprint |\|| arXiv:2610.34042 |\|| [pdf](assets/pdf/2610.34042.pdf)
+{% include publications.html limit=5 %}
 
-
-> Learn more about my research and publications on the [Research](/research/) page.
+Learn more about my [research](/research/).
 
 ## News
 
